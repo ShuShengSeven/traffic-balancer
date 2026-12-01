@@ -22,6 +22,7 @@ jobs:
       - name: Check scripts and systemd units
         run: |
           bash -n install.sh
+          bash -n install-online.sh
           bash -n uninstall.sh
           bash -n .github/scripts/verify-release-install.sh
           systemd-analyze verify --man=no systemd/traffic-balancer@.service systemd/traffic-balancer.timer

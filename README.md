@@ -6,22 +6,10 @@
 
 ### 一键安装
 
-在已安装 curl、使用 systemd 的目标服务器上运行。命令会下载 v1.0.0，校验 SHA-256 后安装。
+在已安装 curl、使用 systemd 的目标服务器上运行。脚本下载 GitHub 最新正式版，并在解包前校验 SHA-256。
 
 ~~~bash
-bash -c '
-  set -euo pipefail
-  tb_tmp=$(mktemp -d)
-  cleanup() { rm -rf -- "$tb_tmp"; }
-  trap cleanup EXIT
-  cd "$tb_tmp"
-  tb_release=https://github.com/ShuShengSeven/traffic-balancer/releases/download/v1.0.0
-  curl -fsSLO "$tb_release/traffic-balancer-v1.0.0.tar.gz"
-  curl -fsSLO "$tb_release/SHA256SUMS"
-  sha256sum -c SHA256SUMS
-  tar -xzf traffic-balancer-v1.0.0.tar.gz
-  sudo bash ./traffic-balancer-v1.0.0/install.sh
-'
+tb_installer=$(curl -fsSL https://raw.githubusercontent.com/ShuShengSeven/traffic-balancer/main/install-online.sh) && bash -c "$tb_installer"
 ~~~
 
 ### 从源码安装
