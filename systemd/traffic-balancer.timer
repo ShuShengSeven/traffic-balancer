@@ -1,0 +1,13 @@
+[Unit]
+Description=TrafficBalancer daily run
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 Asia/Shanghai
+RandomizedDelaySec=3600s
+AccuracySec=1us
+FixedRandomDelay=false
+Persistent=false
+Unit=traffic-balancer@scheduled.service
+
+[Install]
+WantedBy=timers.target

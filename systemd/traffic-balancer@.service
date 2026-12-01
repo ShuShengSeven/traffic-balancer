@@ -1,0 +1,18 @@
+[Unit]
+Description=TrafficBalancer (%i)
+Wants=network-online.target
+After=network-online.target vnstat.service
+
+[Service]
+Type=exec
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 -B /opt/traffic-balancer/tb.py --worker %i
+KillMode=mixed
+TimeoutStopSec=10s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/traffic-balancer /var/log/traffic-balancer /run/traffic-balancer

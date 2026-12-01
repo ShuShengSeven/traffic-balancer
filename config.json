@@ -1,0 +1,30 @@
+{
+  "interface": null,
+  "period": "total",
+  "target_ratio": "2.00",
+  "rate_mbps": 100,
+  "max_bytes_per_run": 50000000000,
+  "schedule": {
+    "enabled": false,
+    "base_time": "03:00",
+    "jitter_minutes": 30,
+    "cutoff_time": "07:30"
+  },
+  "sources": [
+    {
+      "name": "清华大学镜像站",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/speedtest/1000mb.bin",
+      "enabled": true
+    },
+    {
+      "name": "北京外国语大学镜像站",
+      "url": "https://mirrors.bfsu.edu.cn/speedtest/1000mb.bin",
+      "enabled": true
+    },
+    {
+      "name": "南方科技大学镜像站",
+      "url": "https://mirrors.sustech.edu.cn/site/speedtest/1000mb.bin",
+      "enabled": true
+    }
+  ]
+}

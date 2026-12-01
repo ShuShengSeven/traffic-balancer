@@ -1,0 +1,29 @@
+name: Release installation
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install and verify from the public release
+        run: bash .github/scripts/verify-release-install.sh
+      - name: Show service diagnostics
+        if: failure()
+        run: |
+          sudo journalctl --no-pager -n 50 \
+            -u vnstat.service \
+            -u traffic-balancer.timer \
+            -u traffic-balancer@manual.service \
+            -u traffic-balancer@scheduled.service
