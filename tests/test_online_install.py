@@ -52,10 +52,14 @@ url = sys.argv[-1]
 with (directory / "requests").open("a") as requests:
     print(url, file=requests)
 if url == os.environ["TB_TEST_SCRIPT_URL"]:
+    if mode == "empty":
+        sys.exit(22)
+    script = Path(os.environ["TB_TEST_SCRIPT"]).read_text()
     if mode == "interrupted":
-        print('touch "$TB_TEST_DIR/installed"')
+        # Simulate losing the last bytes of the actual installer.
+        print(script.rstrip()[:-1], end="")
         sys.exit(18)
-    print(Path(os.environ["TB_TEST_SCRIPT"]).read_text(), end="")
+    print(script, end="")
 elif url == f"{repo}/releases/latest":
     print(f"{repo}/releases/tag/{tag}", end="")
 else:
@@ -86,7 +90,8 @@ else:
         command = match[1].strip()
         self.assertEqual(len(command.splitlines()), 1)
         result = subprocess.run(
-            ["bash", "-c", command], cwd=self.directory, env={**self.env, "TB_TEST_CASE": mode},
+            ["bash", "-o", "pipefail", "-c", command],
+            cwd=self.directory, env={**self.env, "TB_TEST_CASE": mode},
             capture_output=True, text=True, timeout=10,
         )
         self.assertEqual(list(self.scratch.iterdir()), [])
@@ -106,6 +111,12 @@ else:
     def test_interrupted_script_does_not_execute_downloaded_prefix(self):
         self.assertNotEqual(self.install("interrupted").returncode, 0)
         self.assertFalse((self.directory / "installed").exists())
+        self.assertEqual((self.directory / "requests").read_text().splitlines(), [SCRIPT_URL])
+
+    def test_failed_script_download_with_no_body_does_not_install(self):
+        self.assertEqual(self.install("empty").returncode, 22)
+        self.assertFalse((self.directory / "installed").exists())
+        self.assertEqual((self.directory / "requests").read_text().splitlines(), [SCRIPT_URL])
 
     def test_missing_checksum_stops_install(self):
         self.assertNotEqual(self.install("missing").returncode, 0)

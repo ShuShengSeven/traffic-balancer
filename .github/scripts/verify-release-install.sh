@@ -19,7 +19,7 @@ install_command=$(awk '
     block { print }
 ' README.md)
 test -n "$install_command"
-bash -c "$install_command"
+bash -o pipefail -c "$install_command"
 
 test -x /usr/local/bin/tb
 test "$(systemctl show "$timer" --property=UnitFileState --value)" = disabled
@@ -86,7 +86,7 @@ test "$(systemctl show "$scheduled_service" --property=ActiveState --value)" = i
 
 config_checksum=$(sudo sha256sum "$config_file")
 history_checksum=$(sudo sha256sum "$history_file")
-bash -c "$install_command"
+bash -o pipefail -c "$install_command"
 test "$(sudo sha256sum "$config_file")" = "$config_checksum"
 test "$(sudo sha256sum "$history_file")" = "$history_checksum"
 sudo tb --status | grep -F '限速 50 Mbps'

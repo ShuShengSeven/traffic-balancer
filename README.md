@@ -9,7 +9,7 @@
 在已安装 curl、使用 systemd 的目标服务器上运行。脚本下载 GitHub 最新正式版，并在解包前校验 SHA-256。
 
 ~~~bash
-tb_installer=$(curl -fsSL https://raw.githubusercontent.com/ShuShengSeven/traffic-balancer/main/install-online.sh) && bash -c "$tb_installer"
+curl -fsSL https://raw.githubusercontent.com/ShuShengSeven/traffic-balancer/main/install-online.sh | bash
 ~~~
 
 ### 从源码安装
