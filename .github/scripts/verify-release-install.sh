@@ -38,6 +38,11 @@ done
 cat "$scratch_dir/dry-run.log"
 grep -F '采集以来累计' "$scratch_dir/dry-run.log"
 
+printf '1\n0\n0\n' |
+    script -qefc 'stty rows 24 cols 80 && sudo env TERM=xterm-256color tb' /dev/null > "$scratch_dir/menu.log"
+grep -Fq '╭' "$scratch_dir/menu.log"
+grep -Fq 'TrafficBalancer / 预览补量' "$scratch_dir/menu.log"
+
 # Exercise systemd jobs without pulling any traffic from the presets.
 sudo python3 - "$config_file" <<'PY'
 import json
